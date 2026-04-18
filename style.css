@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+    --dental-blue: #007BFF;
+    --midnight: #0A0A0A;
+    --clinical-white: #FFFFFF;
+    --soft-gray: #F8FAFC;
+    --border: rgba(0, 123, 255, 0.1);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--clinical-white);
+    color: var(--midnight);
+    overflow-x: hidden;
+}
+
+.font-heading { font-family: 'Playfair Display', serif; }
+
+.btn-dental {
+    background-color: var(--dental-blue);
+    color: white;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-dental:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.3);
+}
+
+.glass-clinical {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+}
+
+/* Time Slot Matrix Styling */
+.slot-btn {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.slot-btn:hover:not(:disabled) {
+    background: var(--dental-blue);
+    color: white;
+}
+.slot-btn:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}

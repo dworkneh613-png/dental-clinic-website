@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Speciality Dental Clinic | Adama</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --dental-blue: #007BFF;
+            --midnight: #0A0A0A;
+            --clinical-white: #FFFFFF;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--clinical-white); }
+        .font-heading { font-family: 'Montserrat', sans-serif; }
+        .glass-header { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(0,123,255,0.1); }
+        .reveal { opacity: 0; transform: translateY(30px); }
+        .service-card { transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); border: 1px solid rgba(0,0,0,0.05); }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--dental-blue); box-shadow: 0 20px 40px rgba(0,123,255,0.1); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-header px-6 md:px-12 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <img src="logo.png" class="h-12 w-auto" >
+            <span class="text-xl font-black uppercase tracking-tighter">Nano Speciality<span class="font-light text-gray-400">Dental Clinic</span></span>
+        </div>
+        <div class="hidden lg:flex space-x-8 text-[10px] font-black uppercase tracking-widest">
+            <a href="index.html" class="text-[--dental-blue]">Home</a>
+            <a href="#services" class="hover:text-[--dental-blue]">Treatments</a>
+            <a href="booking.html" class="hover:text-[--dental-blue]">Book Now</a>
+            <a href="contact.html" class="hover:text-[--dental-blue]">Contact Us</a>
+        </div>
+        <a href="booking.html" class="bg-[--dental-blue] text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-500/20">Book Visit</a>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="h-screen relative flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1920&q=80" 
+             class="absolute inset-0 w-full h-full object-cover" alt="Nano Clinic Adama">
+        <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-white/40 to-white"></div>
+        
+        <div class="relative z-10 text-center max-w-5xl px-6">
+            <h1 class="text-5xl md:text-8xl font-heading font-black mb-6 leading-tight tracking-tighter text-[--midnight]">
+                Top-Rated Dental Clinic <br> in <span class="text-[--dental-blue]">Adama.</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 font-light max-w-2xl mx-auto">Get your personalized dental care today with advanced implants, whitening, and restoration.</p>
+            <a href="booking.html" class="bg-green-500 text-white px-10 py-5 rounded-xl font-black uppercase tracking-widest text-sm hover:scale-105 transition-transform inline-block shadow-xl shadow-green-500/20">
+                Book an Appointment Now
+            </a>
+            
+            <div class="mt-12 flex flex-wrap justify-center gap-8 opacity-70">
+                <span class="flex items-center gap-2 font-bold text-xs"><i data-lucide="check-circle" class="text-green-500 w-4 h-4"></i> Latest Implants</span>
+                <span class="flex items-center gap-2 font-bold text-xs"><i data-lucide="check-circle" class="text-green-500 w-4 h-4"></i> Veneering & Whitening</span>
+                <span class="flex items-center gap-2 font-bold text-xs"><i data-lucide="check-circle" class="text-green-500 w-4 h-4"></i> Alignment & Restoration</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW Detailed Services Section (6 Cards) -->
+    <section id="services" class="py-32 container mx-auto px-6">
+        <div class="text-center mb-20 reveal">
+            <h2 class="text-4xl md:text-5xl font-heading font-black uppercase">Pain Free & Affordable</h2>
+            <p class="text-gray-400 mt-4 uppercase tracking-[0.3em] text-xs">Nano Speciality Dental Clinic Adama</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Card 1: Implants -->
+            <div class="service-card reveal">
+                <p class="p-6 font-bold text-red-500 text-sm uppercase">I want a dental implant 🦷</p>
+                <img src="dental implant.jpg" class="w-full h-64 object-cover">
+                <div class="p-8">
+                    <h4 class="text-2xl font-black mb-4">Dental Implants</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Missing a tooth? Restore your teeth with natural-looking dental implants in Adama. Our advanced procedures offer aesthetic solutions.</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Whitening -->
+            <div class="service-card reveal">
+                <p class="p-6 font-bold text-orange-500 text-sm uppercase">I want a hollywood smile 😁</p>
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800" class="w-full h-64 object-cover">
+                <div class="p-8">
+                    <h4 class="text-2xl font-black mb-4">Veneering and Whitening</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Want a bright and shiny smile? Our whitening and veneers give you a pearly white makeover to match your aesthetic goals.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Pain -->
+            <div class="service-card reveal">
+                <p class="p-6 font-bold text-blue-500 text-sm uppercase">I have tooth pain 😫</p>
+                <img src="root Canal & Fillings.jpg" class="w-full h-64 object-cover">
+                <div class="p-8">
+                    <h4 class="text-2xl font-black mb-4">Root Canal & Fillings</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Suffering from tooth pain? Our expert endodontists provide pain-relieving root canal therapy and high-quality dental fillings.</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Braces -->
+            <div class="service-card reveal">
+                <p class="p-6 font-bold text-red-500 text-sm uppercase">I need teeth alignment 😬</p>
+                <img src="braces and Invisalign.jpg" class="w-full h-64 object-cover">
+                <div class="p-8">
+                    <h4 class="text-2xl font-black mb-4">Braces and Invisalign</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Straighten your teeth with traditional braces or clear aligners. We offer customized orthodontic solutions for a perfect smile.</p>
+                </div>
+            </div>
+
+            <!-- Card 5: Pediatric -->
+            <div class="service-card reveal">
+                <p class="p-6 font-bold text-orange-500 text-sm uppercase">I need a dentist for my kid 👶</p>
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800" class="w-full h-64 object-cover">
+                <div class="p-8">
+                    <h4 class="text-2xl font-black mb-4">Pediatric Dentistry</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Looking for a kid-friendly dentist in Adama? We provide gentle and specialized pediatric care for a stress-free experience.</p>
+                </div>
+            </div>
+
+            <!-- Card 6: Tailored -->
+            <div class="service-card reveal">
+                <p class="p-6 font-bold text-blue-500 text-sm uppercase">I have a particular case 🤔</p>
+                <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800" class="w-full h-64 object-cover">
+                <div class="p-8">
+                    <h4 class="text-2xl font-black mb-4">Tailored Service</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">As you are unique, we offer personalized dental care from preventive dentistry to complex dental surgery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW About Us & Range Section (Screenshot 54/55 Content) -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="reveal mb-16">
+                <p class="text-lg leading-relaxed text-gray-700 mb-8">
+                    At <strong>Nano Speciality Dental Clinic</strong>, we take pride in being one of the best dental clinics in Adama, offering high-quality, patient-centered dental care for individuals and families. Our goal is to provide safe, effective, and affordable treatments while ensuring every patient enjoys a comfortable and stress-free experience.
+                </p>
+                
+                <h3 class="text-3xl font-black mb-8">Why Choose Us?</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="check-icon w-6 h-6 mt-1"></i>
+                        <div>
+                            <p class="font-bold uppercase text-sm">Experienced Dentists & Implantologists</p>
+                            <p class="text-gray-500 text-sm">Our team includes highly trained specialists in cosmetic dentistry and prosthodontics.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="check-icon w-6 h-6 mt-1"></i>
+                        <div>
+                            <p class="font-bold uppercase text-sm">Comprehensive Dental Services</p>
+                            <p class="text-gray-500 text-sm">From cleaning to full mouth rehabilitation, we provide all-in-one care.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="check-icon w-6 h-6 mt-1"></i>
+                        <div>
+                            <p class="font-bold uppercase text-sm">Latest Technology</p>
+                            <p class="text-gray-500 text-sm">We use the latest dental techniques and modern equipment for precise treatment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal mt-20 pt-20 border-t border-gray-200">
+                <h3 class="text-xl font-black mb-10 text-[--dental-blue]">WE OFFER A FULL RANGE OF DENTAL TREATMENTS:</h3>
+                <ul class="grid md:grid-cols-2 gap-x-12 gap-y-4">
+                    <li class="flex items-center gap-2 text-sm"><span class="text-[--dental-blue] font-bold">◆</span> <strong>Cosmetic Dentistry</strong> – Whitening, Veneers</li>
+                    <li class="flex items-center gap-2 text-sm"><span class="text-[--dental-blue] font-bold">◆</span> <strong>Restorative Dentistry</strong> – Implants, Bridges</li>
+                    <li class="flex items-center gap-2 text-sm"><span class="text-[--dental-blue] font-bold">◆</span> <strong>Orthodontics</strong> – Traditional Braces, Invisalign</li>
+                    <li class="flex items-center gap-2 text-sm"><span class="text-[--dental-blue] font-bold">◆</span> <strong>Endodontics</strong> – Root Canal Treatment</li>
+                    <li class="flex items-center gap-2 text-sm"><span class="text-[--dental-blue] font-bold">◆</span> <strong>Pediatric Dentistry</strong> – Child-friendly care</li>
+                    <li class="flex items-center gap-2 text-sm"><span class="text-[--dental-blue] font-bold">◆</span> <strong>Periodontics</strong> – Gum disease treatments</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialist Section -->
+    <section id="doctors" class="py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-heading font-black mb-16 text-center reveal uppercase">Meet The Best Dentists in <span class="text-[--dental-blue]">Adama</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="reveal">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400" class="w-64 h-64 rounded-3xl mx-auto mb-6 object-cover shadow-2xl">
+                    <h4 class="text-xl font-bold text-[--dental-blue]">Yitay Tesfaye</h4>
+                    <p class="text-[10px] uppercase font-black opacity-40 mt-2">DTS, General Manager</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=400" class="w-64 h-64 rounded-3xl mx-auto mb-6 object-cover shadow-2xl">
+                    <h4 class="text-xl font-bold text-[--dental-blue]">Hana Abrham</h4>
+                    <p class="text-[10px] uppercase font-black opacity-40 mt-2">Dental Hygienist</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400" class="w-64 h-64 rounded-3xl mx-auto mb-6 object-cover shadow-2xl">
+                    <h4 class="text-xl font-bold text-[--dental-blue]">Dr. Rohit Singh</h4>
+                    <p class="text-[10px] uppercase font-black opacity-40 mt-2">Implant Specialist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section (Restored Style) -->
+    <section class="py-24 bg-[--midnight] text-white rounded-t-[80px]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-heading font-black mb-6">Book Your Appointment in Minutes!</h2>
+                <a href="booking.html" class="bg-green-500 text-white px-12 py-5 rounded-lg font-black uppercase text-sm inline-block hover:bg-green-600 transition-colors">Click Here to Book Now</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-20">
+                <div>
+                    <h4 class="text-[--dental-blue] font-black uppercase text-xs tracking-widest mb-8">Opening Hours</h4>
+                    <ul class="space-y-4 text-sm opacity-60">
+                        <li class="flex justify-between border-b border-white/10 pb-2"><span>Monday - Friday</span> <span>08:30 AM - 5:30 PM</span></li>
+                        <li class="flex justify-between border-b border-white/10 pb-2"><span>Saturday</span> <span>08:30 AM - 5:30 PM</span></li>
+                        <li class="flex justify-between text-red-400"><span>Sunday</span> <span>Closed</span></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-[--dental-blue] font-black uppercase text-xs tracking-widest mb-8">Contact Us</h4>
+                    <a href="tel:+251930362727" class="flex items-center gap-3 p-4 bg-green-500 rounded-lg font-bold text-sm text-white"><i data-lucide="phone"></i> Call +251 93 036 2727</a>
+                    <a href="https://t.me/yourtelegram" class="flex items-center gap-3 p-4 bg-blue-500 rounded-lg font-bold text-sm text-white"><i data-lucide="send"></i> Chat on Telegram</a>
+                    <a href="https://wa.me/251930362727" class="flex items-center gap-3 p-4 bg-[#25D366] rounded-lg font-bold text-sm text-black"><i data-lucide="message-circle"></i> Chat on Whatsapp</a>
+                </div>
+                <div>
+                    <h4 class="text-[--dental-blue] font-black uppercase text-xs tracking-widest mb-8">Social Media</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li>Facebook: <a href="#" class="text-[--dental-blue] hover:underline">Click Here to access</a></li>
+                        <li>Tiktok: <a href="#" class="text-[--dental-blue] hover:underline">Click Here to access</a></li>
+                        <li>Youtube: <a href="#" class="text-[--dental-blue] hover:underline">Click Here to access</a></li>
+                        <li>Instagram: <a href="#" class="text-[--dental-blue] hover:underline">Click Here to access</a></li>
+                        <li>Email: <a href="mailto:dworkneh613@gmail.com" class="text-[--dental-blue] hover:underline">dworkneh613@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Google Map Placeholder (Adama) -->
+            <div class="mt-20 h-96 w-full rounded-[40px] overflow-hidden grayscale invert opacity-50 border border-white/10">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126153.25414841968!2d39.20641215421544!3d8.530366657989396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b1f630f9a2e6f%3A0x6b3b55a8286f0c6c!2sAdama!5e0!3m2!1sen!2set!4v1710500000000!5m2!1sen!2set" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div class="mt-20 pt-10 border-t border-white/5 text-center text-[10px] font-black uppercase tracking-[0.5em] opacity-30">
+                All Rights Reserved Nano Speciality Dental Clinic | Developed by Nexus Special Solution. 2026
+            </div>
+        </div>
+   </section>
+
+        <script>
+        lucide.createIcons();
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            gsap.to(el, {
+                scrollTrigger: { trigger: el, start: "top 90%" },
+                opacity: 1, y: 0, duration: 1, ease: "power4.out"
+            });
+        });
+    </script>
+</body>
+</html>

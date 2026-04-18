@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Admin | Clinic Management</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-database-compat.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { background: #F8FAFC; color: #0A0A0A; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(0, 123, 255, 0.1); }
+        .btn-dental { background: #007BFF; color: white; font-weight: bold; }
+        .status-badge { padding: 4px 12px; border-radius: 99px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+        .pending { background: #FEF3C7; color: #92400E; }
+        .confirmed { background: #DCFCE7; color: #166534; }
+        .cancelled { background: #FEE2E2; color: #991B1B; }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+
+    <!-- 1. SECURE LOGIN GATE -->
+    <div id="login-gate" class="fixed inset-0 z-[1000] bg-slate-900 flex items-center justify-center p-6">
+        <div class="bg-white p-12 rounded-[50px] w-full max-w-md text-center shadow-2xl">
+            <div class="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center mx-auto mb-8">
+                <i data-lucide="shield-check" class="w-10 h-10 text-[#007BFF]"></i>
+            </div>
+            <h1 class="text-3xl font-black uppercase tracking-tighter mb-2">Nano <span class="text-[#007BFF]">Security</span></h1>
+            <p class="text-[10px] uppercase tracking-[0.3em] opacity-40 mb-8">Clinic Management Terminal</p>
+            
+            <input type="password" id="adminPass" placeholder="Enter Security Key" 
+                   class="w-full bg-slate-50 border border-slate-200 p-5 rounded-2xl mb-6 outline-none focus:border-[#007BFF] text-center font-bold">
+            
+            <button onclick="unlockDashboard()" class="btn-dental w-full py-5 rounded-2xl uppercase tracking-widest text-xs shadow-xl shadow-blue-500/20 active:scale-95 transition-all">
+                Unlock Dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. MAIN DASHBOARD CONTENT -->
+    <div id="dashboard" class="hidden max-w-[1400px] mx-auto">
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-16">
+            <div>
+                <h2 class="text-4xl font-black uppercase tracking-tighter">Appointment <span class="text-[#007BFF]">Feed</span></h2>
+                <p class="text-xs opacity-40 uppercase tracking-widest mt-1">Live Clinical Synchronization</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="glass px-6 py-3 rounded-2xl flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">Firebase Online</span>
+                </div>
+                <button onclick="location.reload()" class="p-3 bg-white border border-slate-200 rounded-full hover:bg-red-50 transition">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="glass p-8 rounded-[40px]">
+                <p class="text-[10px] font-black uppercase opacity-40 mb-2">Total Patients</p>
+                <h3 id="stat-total" class="text-4xl font-black">0</h3>
+            </div>
+            <div class="glass p-8 rounded-[40px]">
+                <p class="text-[10px] font-black uppercase text-amber-600 mb-2">Pending Requests</p>
+                <h3 id="stat-pending" class="text-4xl font-black text-amber-600">0</h3>
+            </div>
+            <div class="glass p-8 rounded-[40px]">
+                <p class="text-[10px] font-black uppercase text-green-600 mb-2">Confirmed Today</p>
+                <h3 id="stat-confirmed" class="text-4xl font-black text-green-600">0</h3>
+            </div>
+        </div>
+
+        <!-- Appointments Table -->
+        <div class="bg-white rounded-[40px] shadow-sm border border-slate-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 text-[10px] font-black uppercase tracking-[0.2em] opacity-40">
+                        <tr>
+                            <th class="p-8">Patient Name</th>
+                            <th class="p-8">Contact</th>
+                            <th class="p-8">Speciality & Doctor</th>
+                            <th class="p-8">Scheduled Time</th>
+                            <th class="p-8">Status</th>
+                            <th class="p-8 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointment-table-body" class="text-sm">
+                        <!-- Data injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="mt-20 text-center text-[10px] font-black uppercase tracking-[0.5em] opacity-20">
+            Nexus Special Solution | Dawit Workneh 2026
+        </footer>
+    </div>
+
+    <script>
+        // 1. FIREBASE CONFIG (Must match your booking.html)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAHxUZwdcmUElbaNV9_cZsQ7yfI5WNzeOU",
+            authDomain: "nexus-furniture-solution.firebaseapp.com",
+            databaseURL: "https://nexus-furniture-solution-default-rtdb.firebaseio.com",
+            projectId: "nexus-furniture-solution",
+            storageBucket: "nexus-furniture-solution.firebasestorage.app",
+            appId: "1:1047431269286:web:33627839ec2a9a66661d67"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // 2. SECURITY CHECK
+        function unlockDashboard() {
+            const key = document.getElementById('adminPass').value;
+            // SECURITY KEY: Nano2026
+            if(key === "Nano2026") {
+                gsap.to("#login-gate", { y: -100, opacity: 0, duration: 0.8, ease: "power4.inOut", onComplete: () => {
+                    document.getElementById('login-gate').classList.add('hidden');
+                    document.getElementById('dashboard').classList.remove('hidden');
+                    gsap.from("#dashboard", { opacity: 0, duration: 1 });
+                    loadLiveFeed();
+                }});
+            } else {
+                alert("Incorrect Security Key");
+            }
+        }
+
+        // 3. LIVE DATA LOGIC
+        function loadLiveFeed() {
+            lucide.createIcons();
+            
+            db.ref('nano_appointments').on('value', (snapshot) => {
+                const data = snapshot.val();
+                const tableBody = document.getElementById('appointment-table-body');
+                tableBody.innerHTML = '';
+                
+                let total = 0, pending = 0, confirmed = 0;
+
+                if(!data) {
+                    tableBody.innerHTML = '<tr><td colspan="6" class="p-20 text-center opacity-20 uppercase font-bold tracking-widest text-xs">No Appointments Found</td></tr>';
+                    return;
+                }
+
+                for(let id in data) {
+                    const a = data[id];
+                    total++;
+                    if(a.status === 'Pending') pending++;
+                    if(a.status === 'Confirmed') confirmed++;
+
+                    const row = `
+                        <tr class="border-b border-slate-50 hover:bg-slate-50 transition">
+                            <td class="p-8 font-bold uppercase tracking-tight">${a.patientName}</td>
+                            <td class="p-8">
+                                <div class="font-medium">${a.patientPhone}</div>
+                            </td>
+                            <td class="p-8">
+                                <span class="text-[10px] font-black uppercase text-[#007BFF]">${a.specialty}</span>
+                                <div class="text-[10px] opacity-50">${a.doctor}</div>
+                            </td>
+                            <td class="p-8 font-black text-lg">${a.time}</td>
+                            <td class="p-8">
+                                <select onchange="updateStatus('${id}', this.value)" 
+                                        class="bg-white border border-slate-200 rounded-lg p-2 text-[10px] font-bold uppercase outline-none focus:border-[#007BFF]">
+                                    <option value="Pending" ${a.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="Confirmed" ${a.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                    <option value="Cancelled" ${a.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                </select>
+                            </td>
+                            <td class="p-8 text-right flex justify-end gap-3">
+                                <a href="tel:${a.patientPhone}" class="p-3 bg-slate-100 rounded-xl hover:bg-blue-100 transition"><i data-lucide="phone" class="w-4 h-4"></i></a>
+                                <button onclick="deleteApp('${id}')" class="p-3 bg-slate-100 rounded-xl hover:bg-red-100 text-red-500 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </td>
+                        </tr>`;
+                    tableBody.innerHTML += row;
+                }
+
+                // Update Stats
+                document.getElementById('stat-total').innerText = total;
+                document.getElementById('stat-pending').innerText = pending;
+                document.getElementById('stat-confirmed').innerText = confirmed;
+                
+                lucide.createIcons();
+            });
+        }
+
+        // 4. ACTION FUNCTIONS
+        function updateStatus(id, newStatus) {
+            db.ref('nano_appointments/' + id).update({ status: newStatus });
+        }
+
+        function deleteApp(id) {
+            if(confirm("Permanently delete this appointment?")) {
+                db.ref('nano_appointments/' + id).remove();
+            }
+        }
+
+        // Initial Icon Load
+        lucide.createIcons();
+    </script>
+</body>
+</html>
